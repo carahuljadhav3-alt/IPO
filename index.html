@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPO Analysis 2026 — CA Rahul Jadhav</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080A0D;
+  --surface: #0E1116;
+  --surface2: #141720;
+  --border: #1C2028;
+  --border2: #252B36;
+  --text-primary: #EEF0F4;
+  --text-secondary: #8A909C;
+  --text-muted: #484E5C;
+  --red: #FF3B30;
+  --red-dim: rgba(255,59,48,0.10);
+  --red-border: rgba(255,59,48,0.22);
+  --amber: #FF9F0A;
+  --amber-dim: rgba(255,159,10,0.10);
+  --amber-border: rgba(255,159,10,0.22);
+  --green: #30D158;
+  --green-dim: rgba(48,209,88,0.10);
+  --green-border: rgba(48,209,88,0.22);
+  --accent: #FF6B2B;
+  --accent2: #FF9500;
+  --blue: #0A84FF;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── SLIDE SYSTEM ── */
+.deck { width: 100vw; height: 100vh; position: relative; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 60px 36px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(60px);
+  transition: opacity 0.45s cubic-bezier(.4,0,.2,1), transform 0.45s cubic-bezier(.4,0,.2,1);
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+.slide.exit {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+/* ── GRID TEXTURE ── */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 52px 52px;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── GLOW ── */
+.glow-tr {
+  position: absolute; top: -150px; right: -150px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,107,43,0.09) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+.glow-bl {
+  position: absolute; bottom: -120px; left: -120px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(10,132,255,0.07) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; position: relative; z-index: 2; flex-shrink: 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon {
+  width: 34px; height: 34px; background: var(--accent); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 17px; color: #fff; letter-spacing: 0;
+}
+.brand-name { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.slide-badge {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid var(--border2); padding: 4px 12px; border-radius: 20px;
+}
+
+/* ── CONTENT AREA ── */
+.content { flex: 1; position: relative; z-index: 2; display: flex; flex-direction: column; }
+
+/* ── TYPOGRAPHY ── */
+.slide-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px; letter-spacing: 0.03em; line-height: 1;
+  margin-bottom: 8px; color: var(--text-primary);
+}
+.slide-title .hl { color: var(--accent); }
+.slide-title .hl2 { color: var(--amber); }
+
+.slide-sub {
+  font-size: 13px; color: var(--text-muted); font-family: 'DM Mono', monospace;
+  margin-bottom: 28px; letter-spacing: 0.03em;
+}
+
+/* ── VERDICT CHIPS ── */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 11px; border-radius: 6px;
+  font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em; white-space: nowrap;
+}
+.chip-watch { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+.chip-skip { background: var(--red-dim); color: var(--red); border: 1px solid var(--red-border); }
+.chip-apply { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+.chip-blue { background: rgba(10,132,255,0.1); color: var(--blue); border: 1px solid rgba(10,132,255,0.2); }
+
+/* ── FOOTER ── */
+.footer-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid var(--border);
+  position: relative; z-index: 2; flex-shrink: 0;
+  margin-top: auto;
+}
+.footer-note { font-size: 10px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.framework-tag {
+  background: rgba(255,107,43,0.08); border: 1px solid rgba(255,107,43,0.18);
+  color: var(--accent); font-size: 10px; font-family: 'DM Mono', monospace;
+  padding: 3px 10px; border-radius: 5px; letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+/* ── NAVIGATION ── */
+.nav {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; z-index: 100;
+  background: rgba(14,17,22,0.92); backdrop-filter: blur(12px);
+  border: 1px solid var(--border2); border-radius: 40px; padding: 8px 16px;
+}
+.nav-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border2);
+  background: var(--surface2); color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  font-size: 16px; transition: all 0.2s; user-select: none;
+}
+.nav-btn:hover { background: var(--border2); color: var(--text-primary); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.nav-dots { display: flex; gap: 6px; align-items: center; }
+.dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--border2);
+  transition: all 0.3s; cursor: pointer;
+}
+.dot.active { background: var(--accent); width: 20px; border-radius: 3px; }
+.slide-counter { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); min-width: 36px; text-align: center; }
+
+/* ─────────────────────────────────────────────
+   SLIDE 1 — HOOK
+───────────────────────────────────────────── */
+.hook-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-bottom: 20px;
+}
+.hook-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.hook-card-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+.hook-card-sub { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.score-huge {
+  font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 1;
+  display: flex; align-items: baseline; gap: 4px;
+}
+.score-huge .denom { font-size: 28px; color: var(--text-muted); }
+
+.score-bar-full {
+  height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; margin: 4px 0;
+}
+.score-fill { height: 100%; border-radius: 4px; }
+.fill-amber { background: linear-gradient(90deg, var(--amber), var(--accent)); }
+.fill-green { background: linear-gradient(90deg, var(--green), #30D158cc); }
+.fill-red { background: var(--red); }
+
+.hook-verdict-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+
+.warning-banner {
+  background: var(--red-dim); border: 1px solid var(--red-border);
+  border-radius: 10px; padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.warning-icon { font-size: 22px; flex-shrink: 0; }
+.warning-text { font-size: 13px; color: var(--red); font-weight: 500; line-height: 1.5; }
+.warning-text strong { color: #fff; }
+
+/* ─────────────────────────────────────────────
+   SLIDE 2 — HEXAGON DEEP DIVE
+───────────────────────────────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+.col-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+}
+.col-card-title {
+  font-size: 11px; font-family: 'DM Mono', monospace; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted);
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+
+.metric-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+}
+.metric-row:last-child { border-bottom: none; }
+.metric-row-label { font-size: 12px; color: var(--text-secondary); }
+.metric-row-val { font-size: 13px; font-weight: 600; font-family: 'DM Mono', monospace; }
+.val-green { color: var(--green); }
+.val-red { color: var(--red); }
+.val-amber { color: var(--amber); }
+.val-white { color: var(--text-primary); }
+
+.flag-list { display: flex; flex-direction: column; gap: 8px; }
+.flag-item {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 12px; line-height: 1.45; color: var(--text-secondary);
+}
+.fi { flex-shrink: 0; margin-top: 1px; font-size: 13px; }
+
+.insight-box {
+  background: rgba(255,107,43,0.07); border: 1px solid rgba(255,107,43,0.18);
+  border-radius: 9px; padding: 11px 14px;
+  font-size: 12px; color: var(--text-secondary); line-height: 1.5;
+}
+.insight-box strong { color: var(--accent); }
+
+.revenue-visual {
+  display: flex; align-items: flex-end; gap: 6px; height: 64px; padding: 0 4px;
+}
+.rev-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rev-bar { width: 100%; border-radius: 4px 4px 0 0; background: var(--accent); opacity: 0.7; }
+.rev-bar.highlight { opacity: 1; background: var(--red); }
+.rev-label { font-size: 9px; color: var(--text-muted); font-family: 'DM Mono', monospace; text-align: center; }
+.rev-val { font-size: 9px; color: var(--text-secondary); font-family: 'DM Mono', monospace; }
+
+/* ─────────────────────────────────────────────
+   SLIDE 3 — CMR DEEP DIVE
+───────────────────────────────────────────── */
+.cmr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+
+.margin-visual {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0;
+}
+.margin-circle {
+  width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  position: relative;
+}
+.margin-circle-inner { text-align: center; }
+.margin-pct { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--amber); line-height: 1; }
+.margin-lbl { font-size: 8px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.margin-svg { position: absolute; inset: 0; }
+.margin-text-side { flex: 1; }
+.margin-title { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+.margin-desc { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+
+.customer-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.customer-row:last-child { border-bottom: none; }
+.cust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.cust-name { font-size: 12px; color: var(--text-primary); flex: 1; }
+.cust-tag { font-size: 10px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+
+.ofs-explainer {
+  background: var(--red-dim); border: 1px solid var(--red-border);
+  border-radius: 10px; padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ofs-title { font-size: 12px; font-weight: 600; color: var(--red); }
+.ofs-row { display: flex; justify-content: space-between; font-size: 11px; }
+.ofs-row-label { color: var(--text-muted); }
+.ofs-row-val { color: var(--text-primary); font-family: 'DM Mono', monospace; font-weight: 500; }
+
+/* ─────────────────────────────────────────────
+   SLIDE 4 — VERDICT + CA ANGLE
+───────────────────────────────────────────── */
+.verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.verdict-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px;
+}
+.verdict-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.verdict-co { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.verdict-score-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+.vscore { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; }
+.vscore-denom { font-size: 18px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.verdict-label { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+.vl-amber { color: var(--amber); }
+.vl-red { color: var(--red); }
+
+.apply-condition { font-size: 12px; color: var(--text-secondary); line-height: 1.5; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); margin-bottom: 10px; }
+.apply-condition strong { color: var(--text-primary); }
+
+.takeaway-box {
+  background: linear-gradient(135deg, rgba(255,107,43,0.08), rgba(255,149,0,0.05));
+  border: 1px solid rgba(255,107,43,0.2);
+  border-radius: 12px; padding: 18px 22px; margin-top: 16px;
+}
+.takeaway-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 8px; }
+.takeaway-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.takeaway-body strong { color: var(--text-primary); }
+
+.ca-insight {
+  display: flex; gap: 10px; margin-top: 14px;
+  padding: 12px 16px; border-radius: 9px;
+  background: rgba(48,209,88,0.06); border: 1px solid rgba(48,209,88,0.15);
+}
+.ca-icon { font-size: 18px; flex-shrink: 0; }
+.ca-text { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.ca-text strong { color: var(--green); }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+<!-- ═══════════════════════════════════════
+     SLIDE 1 — IPO SHOWDOWN HOOK
+════════════════════════════════════════ -->
+<div class="slide active" data-slide="0">
+  <div class="glow-tr"></div>
+  <div class="glow-bl"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">CA</div>
+      <div class="brand-name">CA Rahul Jadhav · RA Research</div>
+    </div>
+    <div class="slide-badge">Slide 1 of 4 · IPO Showdown 2026</div>
+  </div>
+
+  <div class="content">
+    <div class="slide-title">2 IPOs. <span class="hl">One Truth.</span></div>
+    <div class="slide-sub">HEXAGON NUTRITION vs CMR GREEN TECHNOLOGIES · Quality Power 11-Filter Analysis · June 2026</div>
+
+    <div class="hook-grid">
+      <!-- Hexagon Card -->
+      <div class="hook-card">
+        <div>
+          <div class="hook-card-sub">IPO 01 · Opens Jun 5</div>
+          <div class="hook-card-title">Hexagon Nutrition Ltd</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">FMCG · Nutrition · NSE / BSE Mainboard</div>
+        </div>
+        <div class="score-huge">
+          <span style="color:var(--amber)">6</span>
+          <span class="denom">/13</span>
+        </div>
+        <div class="score-bar-full"><div class="score-fill fill-amber" style="width:46%"></div></div>
+        <div class="hook-verdict-row">
+          <div class="chip chip-watch">⚠ WATCH / RISKY BET</div>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); line-height:1.5;">
+          Strong margin story. But <span style="color:var(--red)">100% OFS</span> — promoter selling 2.41 Cr shares. Company gets ₹0.
+        </div>
+      </div>
+
+      <!-- CMR Card -->
+      <div class="hook-card">
+        <div>
+          <div class="hook-card-sub">IPO 02 · RHP May 27, 2026</div>
+          <div class="hook-card-title">CMR Green Technologies</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Auto Alloy Recycling · NSE Mainboard</div>
+        </div>
+        <div class="score-huge">
+          <span style="color:var(--amber)">7</span>
+          <span class="denom">/13</span>
+        </div>
+        <div class="score-bar-full"><div class="score-fill fill-amber" style="width:54%"></div></div>
+        <div class="hook-verdict-row">
+          <div class="chip chip-watch">⚠ CAUTIOUS APPLY</div>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); line-height:1.5;">
+          Real business. Tier-1 bankers. But <span style="color:var(--red)">100% OFS</span> — PE exiting at ₹0 cost. Retail is the exit.
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-banner">
+      <div class="warning-icon">🚨</div>
+      <div class="warning-text">
+        <strong>Dono IPOs mein ek common thread hai:</strong> 100% Offer for Sale. Matlab company ko ek bhi rupaya nahi milta. 
+        Promoters aur PE investors stock market ko apni personal exit window ki tarah use kar rahe hain — aur retail investor ban jaata hai unka liquidity event.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-note">CA Rahul Jadhav RA Tool · Quality Power Benchmark · Not Investment Advice · June 2026</div>
+    <div class="framework-tag">11-Filter · Max 13 pts · ≥9 = Apply · 6–8 = Watch · ≤5 = Skip</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 2 — HEXAGON NUTRITION DEEP DIVE
+════════════════════════════════════════ -->
+<div class="slide" data-slide="1">
+  <div class="glow-tr"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">CA</div>
+      <div class="brand-name">CA Rahul Jadhav · RA Research</div>
+    </div>
+    <div class="slide-badge">Slide 2 of 4 · Hexagon Nutrition</div>
+  </div>
+
+  <div class="content">
+    <div class="slide-title">Hexagon <span class="hl">Nutrition</span></div>
+    <div class="slide-sub">Score: 6/13 · WATCH / RISKY BET · FMCG — Nutrition Premix · India's Largest B2B Premix Player (Claims)</div>
+
+    <div class="two-col" style="flex:1;">
+
+      <!-- LEFT: Financials -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="col-card" style="flex:1;">
+          <div class="col-card-title">📊 Financial Snapshot (FY23–FY25)</div>
+
+          <div class="metric-row">
+            <div class="metric-row-label">Revenue (FY25)</div>
+            <div class="metric-row-val val-white">₹324.9 Cr</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">PAT Margin (FY25)</div>
+            <div class="metric-row-val val-green">~7–8%</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">EBITDA Margin (FY25)</div>
+            <div class="metric-row-val val-green">14% <span style="font-size:10px;color:var(--text-muted)">(was 6% in FY23)</span></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">ROE / RONW</div>
+            <div class="metric-row-val val-green">13% <span style="font-size:10px;color:var(--text-muted)">(was 3.5% in FY23)</span></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">D/E Ratio</div>
+            <div class="metric-row-val val-green">0.18x — Clean Balance Sheet</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">Capacity Utilisation</div>
+            <div class="metric-row-val val-red">28–31% (4 years consistent)</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">Offer Type</div>
+            <div class="metric-row-val val-red">100% OFS · Company gets ₹0</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">Promoter Selling</div>
+            <div class="metric-row-val val-red">2.41 Cr shares (Subhash Kelkar)</div>
+          </div>
+
+          <!-- Revenue chart visual -->
+          <div style="margin-top:4px;">
+            <div style="font-size:10px; color:var(--text-muted); font-family:'DM Mono',monospace; margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em;">Revenue Trend (₹ Cr)</div>
+            <div class="revenue-visual">
+              <div class="rev-bar-wrap">
+                <div class="rev-val">278</div>
+                <div class="rev-bar" style="height:36px;"></div>
+                <div class="rev-label">FY23</div>
+              </div>
+              <div class="rev-bar-wrap">
+                <div class="rev-val">297</div>
+                <div class="rev-bar" style="height:44px;"></div>
+                <div class="rev-label">FY24</div>
+              </div>
+              <div class="rev-bar-wrap">
+                <div class="rev-val">325</div>
+                <div class="rev-bar" style="height:52px;"></div>
+                <div class="rev-label">FY25</div>
+              </div>
+              <div class="rev-bar-wrap">
+                <div class="rev-val">~268</div>
+                <div class="rev-bar" style="height:40px;background:var(--blue);opacity:.6;"></div>
+                <div class="rev-label">9M FY26</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Red Flags + Positives -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="col-card" style="flex:0 0 auto;">
+          <div class="col-card-title">🔴 Critical Red Flags</div>
+          <div class="flag-list">
+            <div class="flag-item">
+              <span class="fi">🚨</span>
+              <span><strong style="color:var(--text-primary)">100% OFS:</strong> Promoter Subhash Kelkar alone exits 2.41 Cr shares. Zero growth capital enters the business. Classic liquidity harvest.</span>
+            </div>
+            <div class="flag-item">
+              <span class="fi">📉</span>
+              <span><strong style="color:var(--text-primary)">ESG Repeat Revenue Collapse:</strong> Repeat customer revenue fell from <span style="color:var(--red)">69.85%</span> (FY24) to just <span style="color:var(--red)">35.94%</span> (FY25). ₹750 Cr in repeat business vanished in one year.</span>
+            </div>
+            <div class="flag-item">
+              <span class="fi">🏦</span>
+              <span><strong style="color:var(--text-primary)">Weak BRLMs:</strong> Cumulative Capital & Catalyst Capital — boutique bankers with limited track record. Strong IPOs attract ICICI, Kotak, JM Financial. This didn't.</span>
+            </div>
+            <div class="flag-item">
+              <span class="fi">🏭</span>
+              <span><strong style="color:var(--text-primary)">70% Idle Capacity:</strong> 28–31% utilisation over 4 years. Yet no fresh issue to scale. Why raise money if you're not growing?</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-card" style="flex:0 0 auto;">
+          <div class="col-card-title">✅ What Works</div>
+          <div class="flag-list">
+            <div class="flag-item"><span class="fi">✅</span><span>EBITDA margin: 6% → 14% in 3 years — genuine operational improvement, not accounting tricks</span></div>
+            <div class="flag-item"><span class="fi">✅</span><span>Clean B/S: D/E at 0.18x, no high-cost debt, no NBFC borrowings</span></div>
+            <div class="flag-item"><span class="fi">✅</span><span>B2C branded nutrition segment growing — "HexPro" protein range showing traction</span></div>
+            <div class="flag-item"><span class="fi">✅</span><span>Claims to be India's largest premix manufacturer — niche with high entry barrier</span></div>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <strong>CA Angle 🎯</strong> — Ye IPO ek chiz sikhata hai: margin expansion aur balance sheet cleanliness kaafi nahi hota. 
+          Jab promoter khud exit kar raha ho aur company ko ek rupaya na mile, toh IPO ka asli purpose kya hai? Aapka paisa unka exit.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-note">CA Rahul Jadhav RA Tool · Quality Power Benchmark · Not Investment Advice · June 2026</div>
+    <div class="framework-tag">Hexagon Nutrition · Score 6/13 · WATCH</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 3 — CMR GREEN DEEP DIVE
+════════════════════════════════════════ -->
+<div class="slide" data-slide="2">
+  <div class="glow-tr"></div>
+  <div class="glow-bl"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">CA</div>
+      <div class="brand-name">CA Rahul Jadhav · RA Research</div>
+    </div>
+    <div class="slide-badge">Slide 3 of 4 · CMR Green Technologies</div>
+  </div>
+
+  <div class="content">
+    <div class="slide-title">CMR <span class="hl2">Green</span> Tech</div>
+    <div class="slide-sub">Score: 7/13 · CAUTIOUS APPLY · Auto Alloy Recycling · 10 Plants Across India · JV with Japanese MNC</div>
+
+    <div class="cmr-grid" style="flex:1;">
+
+      <!-- LEFT -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="col-card" style="flex:1;">
+          <div class="col-card-title">📊 Financial Snapshot (FY23–FY25)</div>
+
+          <div class="metric-row">
+            <div class="metric-row-label">Revenue (FY25)</div>
+            <div class="metric-row-val val-white">₹3,200+ Cr</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">PAT CAGR (FY23–25)</div>
+            <div class="metric-row-val val-green">~21% growth</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">EBITDA Margin</div>
+            <div class="metric-row-val val-amber">4.55% <span style="font-size:10px;color:var(--text-muted)">(commodity ceiling)</span></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">RONW (FY25)</div>
+            <div class="metric-row-val val-green">31% — recovering strongly</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">D/E Ratio</div>
+            <div class="metric-row-val val-green">0.36x — manageable</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">Indirect Tax Disputes</div>
+            <div class="metric-row-val val-red">₹595 Cr (16 unresolved)</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">Offer Type</div>
+            <div class="metric-row-val val-red">100% OFS · Company gets ₹0</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-row-label">Lead Bankers</div>
+            <div class="metric-row-val val-green">ICICI Sec + Motilal + Equirus</div>
+          </div>
+        </div>
+
+        <!-- EBITDA Margin Context -->
+        <div class="col-card" style="flex:0 0 auto;">
+          <div class="col-card-title">⚠ The EBITDA Problem</div>
+          <div class="margin-visual">
+            <div class="margin-circle">
+              <svg class="margin-svg" viewBox="0 0 70 70">
+                <circle cx="35" cy="35" r="28" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
+                <circle cx="35" cy="35" r="28" fill="none" stroke="var(--amber)" stroke-width="6"
+                  stroke-dasharray="175.9" stroke-dashoffset="168" stroke-linecap="round"
+                  transform="rotate(-90 35 35)"/>
+              </svg>
+              <div class="margin-circle-inner">
+                <div class="margin-pct">4.6%</div>
+                <div class="margin-lbl">EBITDA</div>
+              </div>
+            </div>
+            <div class="margin-text-side">
+              <div class="margin-title">Structural Margin Ceiling</div>
+              <div class="margin-desc">Auto alloy recycling is a commodity business. Aluminium scrap prices fluctuate — margins can't consistently cross 6–7%. Quality IPOs like QPOWER had 18%+ EBITDA. CMR is structurally different.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div style="display:flex; flex-direction:column; gap:12px;">
+
+        <!-- Customer Quality -->
+        <div class="col-card" style="flex:0 0 auto;">
+          <div class="col-card-title">✅ Marquee Customer Base</div>
+          <div class="customer-row"><div class="cust-dot"></div><div class="cust-name">Hero MotoCorp</div><div class="cust-tag">2-Wheeler OEM</div></div>
+          <div class="customer-row"><div class="cust-dot"></div><div class="cust-name">Honda Motorcycle & Scooter India</div><div class="cust-tag">OEM</div></div>
+          <div class="customer-row"><div class="cust-dot"></div><div class="cust-name">Royal Enfield</div><div class="cust-tag">Premium OEM</div></div>
+          <div class="customer-row"><div class="cust-dot" style="background:var(--blue)"></div><div class="cust-name">Japanese MNC JV Partners</div><div class="cust-tag">Tech + Credibility</div></div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:8px; line-height:1.5;">
+            10 manufacturing plants across India. These aren't fly-by-night traders — genuine industrial infrastructure with sticky OEM relationships.
+          </div>
+        </div>
+
+        <!-- OFS Breakdown -->
+        <div class="col-card" style="flex:0 0 auto;">
+          <div class="col-card-title">🔴 The OFS Problem — Who's Exiting</div>
+          <div class="ofs-explainer">
+            <div class="ofs-title">🚩 Promoter + PE Both Exiting at Near-Zero Cost</div>
+            <div class="ofs-row"><div class="ofs-row-label">Mohan Agarwal (Promoter) — cost basis</div><div class="ofs-row-val" style="color:var(--red)">₹0.01/share</div></div>
+            <div class="ofs-row"><div class="ofs-row-label">Global Scrap Processors (PE) — shares sold</div><div class="ofs-row-val" style="color:var(--red)">2.64 Cr shares @ ₹0</div></div>
+            <div class="ofs-row"><div class="ofs-row-label">Company capital raised</div><div class="ofs-row-val" style="color:var(--red)">₹0 (Zero)</div></div>
+            <div class="ofs-row"><div class="ofs-row-label">Who funds this exit?</div><div class="ofs-row-val" style="color:var(--amber)">Retail Investor</div></div>
+          </div>
+        </div>
+
+        <!-- Green Flags -->
+        <div class="col-card" style="flex:1;">
+          <div class="col-card-title">✅ Genuine Strengths</div>
+          <div class="flag-list">
+            <div class="flag-item"><span class="fi">✅</span><span>Tier-1 bankers (ICICI Sec, Motilal, Equirus) — they don't attach their name to junk deals</span></div>
+            <div class="flag-item"><span class="fi">✅</span><span>PAT CAGR of ~21% FY23→25 — profit is actually growing, not cosmetic</span></div>
+            <div class="flag-item"><span class="fi">✅</span><span>India's EV transition will need more aluminium recycling — long-term tailwind</span></div>
+            <div class="flag-item"><span class="fi">⚠</span><span>EV transition also threatens ICE auto alloy demand — double-edged sword medium term</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-note">CA Rahul Jadhav RA Tool · Quality Power Benchmark · Not Investment Advice · June 2026</div>
+    <div class="framework-tag">CMR Green · Score 7/13 · CAUTIOUS APPLY</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SLIDE 4 — FINAL VERDICT + CA ANGLE
+════════════════════════════════════════ -->
+<div class="slide" data-slide="3">
+  <div class="glow-tr"></div>
+  <div class="glow-bl"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">CA</div>
+      <div class="brand-name">CA Rahul Jadhav · RA Research</div>
+    </div>
+    <div class="slide-badge">Slide 4 of 4 · Final Verdict + CA Insight</div>
+  </div>
+
+  <div class="content">
+    <div class="slide-title">The <span class="hl">Verdict</span></div>
+    <div class="slide-sub">Quality Power 11-Filter Framework · Both IPOs Analysed · June 2026</div>
+
+    <div class="verdict-grid">
+
+      <!-- Hexagon Verdict -->
+      <div class="verdict-card">
+        <div class="verdict-header">
+          <div class="verdict-co">Hexagon Nutrition Ltd</div>
+          <div class="chip chip-watch">⚠ WATCH</div>
+        </div>
+        <div class="verdict-score-row">
+          <span class="vscore" style="color:var(--amber)">6</span>
+          <span class="vscore-denom">/13</span>
+        </div>
+        <div class="score-bar-full" style="margin-bottom:12px;"><div class="score-fill fill-amber" style="width:46%;"></div></div>
+        <div class="verdict-label vl-amber">RISKY BET / WATCH ZONE</div>
+
+        <div class="apply-condition">
+          <strong>For Listing Gains only:</strong> Consider applying if IPO prices at a discount to peers like Zydus Wellness (P/E &lt;25x). 
+          Exit on listing day or T+1. <strong>Do not hold long-term</strong> until ESG repeat revenue stabilises back above 60% and promoter lock-in period ends.
+        </div>
+
+        <div class="flag-list" style="gap:6px;">
+          <div class="flag-item" style="font-size:11px;"><span>🔴</span><span>Repeat revenue collapse not explained satisfactorily</span></div>
+          <div class="flag-item" style="font-size:11px;"><span>🔴</span><span>70% idle capacity — no growth capital being raised</span></div>
+          <div class="flag-item" style="font-size:11px;"><span>🔴</span><span>Promoter selling entire stake — alignment missing</span></div>
+          <div class="flag-item" style="font-size:11px;"><span>✅</span><span>Margin trajectory is genuinely impressive (6→14% EBITDA)</span></div>
+        </div>
+      </div>
+
+      <!-- CMR Verdict -->
+      <div class="verdict-card">
+        <div class="verdict-header">
+          <div class="verdict-co">CMR Green Technologies</div>
+          <div class="chip chip-watch">⚠ CAUTIOUS</div>
+        </div>
+        <div class="verdict-score-row">
+          <span class="vscore" style="color:var(--amber)">7</span>
+          <span class="vscore-denom">/13</span>
+        </div>
+        <div class="score-bar-full" style="margin-bottom:12px;"><div class="score-fill fill-amber" style="width:54%;"></div></div>
+        <div class="verdict-label vl-amber">CAUTIOUS APPLY (Valuation-Dependent)</div>
+
+        <div class="apply-condition">
+          <strong>Cautious Apply if:</strong> Listing valuation is at reasonable P/E vs sector peers. Tier-1 bankers add some comfort. 
+          <strong>Avoid if GMP is high</strong> (means retail already priced in optimism). This is a <strong>volume-growth play</strong>, not a margin compounder.
+        </div>
+
+        <div class="flag-list" style="gap:6px;">
+          <div class="flag-item" style="font-size:11px;"><span>✅</span><span>ICICI Sec + Motilal = credibility signal. Strong OEM base.</span></div>
+          <div class="flag-item" style="font-size:11px;"><span>🔴</span><span>100% OFS — PE + promoter exiting at near-zero cost</span></div>
+          <div class="flag-item" style="font-size:11px;"><span>🔴</span><span>₹595 Cr tax disputes — material overhang</span></div>
+          <div class="flag-item" style="font-size:11px;"><span>⚠</span><span>EV transition = opportunity + risk simultaneously</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CA Insight Box -->
+    <div class="takeaway-box">
+      <div class="takeaway-title">🎯 CA Rahul's Takeaway — Dono IPO Ek Hi Pattern Dikhate Hain</div>
+      <div class="takeaway-body">
+        <strong>Hexagon aur CMR — dono mein 100% OFS hai.</strong> Iska matlab seedha hai: ye companies apni growth fund karne stock market nahi aayi hain. 
+        Ye promoters aur private equity investors apni holdings liquidate karne aayi hain. <strong>Aapka application = unka exit.</strong><br><br>
+        Quality Power (QPOWER) ne retail ko 305%+ diya kyunki proceeds business mein laga, promoters ne hold kiya, aur margins structural the. 
+        <strong>Jab promoter khud exit kare, toh aapko double sochna chahiye.</strong>
+      </div>
+    </div>
+
+    <div class="ca-insight">
+      <div class="ca-icon">📋</div>
+      <div class="ca-text">
+        <strong>As a CA + RA:</strong> Ye analysis Quality Power 11-Filter Framework se ki gayi hai — wahi framework jisne QPOWER jaise 305% multibagger ko early identify kiya tha. 
+        Dono IPOs mein filter score 9/13 se neeche hai. <strong>Matlab: long-term investment ke liye, better opportunities exist.</strong> 
+        Listing gains ke liye — only at right valuation, with exit discipline.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-note">@ca.rahuljadhav · RA Tool · Quality Power Benchmark · Not Investment Advice · June 2026</div>
+    <div class="framework-tag">Analysis Complete · 2 IPOs · June 2026</div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="goTo(current-1)" disabled>←</button>
+  <div class="nav-dots" id="navDots"></div>
+  <span class="slide-counter" id="slideCounter">1 / 4</span>
+  <button class="nav-btn" id="nextBtn" onclick="goTo(current+1)">→</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let current = 0;
+
+const dotsContainer = document.getElementById('navDots');
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsContainer.appendChild(d);
+}
+
+function goTo(n) {
+  if (n < 0 || n >= total) return;
+  slides[current].classList.remove('active');
+  slides[current].classList.add('exit');
+  setTimeout(() => slides[current < n ? current : n + (current - n)].classList.remove('exit'), 450);
+
+  // reflow trick
+  const prev = current;
+  current = n;
+  slides[prev].classList.remove('active');
+  slides[prev].classList.add('exit');
+  setTimeout(() => slides[prev].classList.remove('exit'), 460);
+  slides[current].classList.add('active');
+
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  document.getElementById('slideCounter').textContent = (current + 1) + ' / ' + total;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+});
+</script>
+</body>
+</html>
